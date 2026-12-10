@@ -1,0 +1,130 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { BookOpen, Leaf } from "@lucide/astro";
+import Tag from "@/components/ui/Tag.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import ProjectVisual from "./ProjectVisual.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+const {
+  project: { id, data },
+} = Astro.props;
+const ProjectIcon = id === "engolearn" ? BookOpen : Leaf;
+---
+
+<article
+  class:list={["surface", "banner", { reverse: !data.featured }]}
+  data-reveal
+>
+  <div class="project-copy flow">
+    <div class="project-title">
+      <span class="project-icon"
+        ><ProjectIcon size={22} aria-hidden="true" /></span
+      ><h3>{data.title}</h3>
+    </div>
+    <p>{data.subtitle}.</p>
+    <ul class="tags" aria-label="Project features">
+      {
+        data.tags.map((label) => (
+          <li>
+            <Tag {label} />
+          </li>
+        ))
+      }
+    </ul>
+    <TextLink href={"/projects/" + id} prefetch
+      >View {data.title} case study</TextLink
+    >
+  </div>
+  <div class="visual"><ProjectVisual slug={id} /></div>
+</article>
+<style>
+  .banner {
+    display: grid;
+    align-items: center;
+    overflow: clip;
+    background:
+      radial-gradient(
+        ellipse at 76% 93%,
+        var(--color-accent-tint),
+        transparent 62%
+      ),
+      var(--color-section);
+  }
+  .banner + .banner {
+    margin-block-start: var(--spacing-lg);
+  }
+  .project-copy {
+    position: relative;
+    z-index: 1;
+    padding: clamp(1.25rem, 3.5vw, 3rem);
+  }
+  .project-title {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+  }
+  .project-title h3 {
+    font-size: clamp(1.55rem, 2.5vw, 2.25rem);
+  }
+  .project-icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-button);
+    color: var(--color-accent);
+    background: var(--color-accent-tint);
+  }
+  .reverse {
+    background-position: right;
+    background-image: radial-gradient(
+      ellipse at 20% 90%,
+      var(--color-accent-tint),
+      transparent 62%
+    );
+  }
+  .reverse .project-icon {
+    color: color-mix(in srgb, var(--color-accent) 40%, white);
+  }
+  .visual {
+    overflow: clip;
+    transition: transform var(--motion-normal) var(--motion-easing);
+  }
+  .visual {
+    --project-art-height: 20rem;
+  }
+  .banner:focus-within {
+    border-color: var(--color-accent);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .banner:hover {
+      border-color: var(--color-accent);
+    }
+    .banner:is(:hover, :focus-within) .visual {
+      transform: scale(var(--motion-hover-scale));
+    }
+  }
+  @media (min-width: 760px) {
+    .banner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
+      min-height: 20rem;
+    }
+    .banner.reverse {
+      grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+    }
+    .reverse .visual {
+      order: -1;
+    }
+  }
+  @media (max-width: 759px) {
+    .project-copy {
+      padding-block-end: 0;
+    }
+    .visual {
+      --project-art-height: 14.5rem;
+    }
+  }
+</style>

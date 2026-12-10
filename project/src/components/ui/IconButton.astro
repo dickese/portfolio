@@ -1,0 +1,22 @@
+---
+interface Props {
+  label: string;
+  href: string;
+}
+const { label, href } = Astro.props;
+---
+
+<a class="icon-button" href={href} aria-label={label}><slot /></a>
+<style>
+  .icon-button {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-button);
+  }
+  .icon-button:is(:hover, :focus-visible) {
+    color: var(--color-accent);
+  }
+</style>

@@ -1,0 +1,7 @@
+package-lock.json
+src/styles/tokens.css
+dist/
+.astro/
+.lighthouseci/
+test-results/
+playwright-report/

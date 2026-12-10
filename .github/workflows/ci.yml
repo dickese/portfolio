@@ -1,0 +1,48 @@
+name: Portfolio CI
+on:
+  pull_request:
+    paths: ['project/**', '.github/workflows/ci.yml', 'artifacts/DESIGN_TOKENS.json']
+  push:
+    branches: [main]
+    paths: ['project/**', '.github/workflows/ci.yml', 'artifacts/DESIGN_TOKENS.json']
+permissions:
+  contents: read
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: project
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: project/.node-version
+          cache: npm
+          cache-dependency-path: project/package-lock.json
+      - run: npm install --global npm@11.17.0
+      - run: npm ci
+      - run: npm run tokens:check
+      - run: npm run check
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build
+      - run: npm run budget
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:e2e
+      - run: npm run test:e2e
+        env:
+          PLAYWRIGHT_BROWSER: firefox
+      - run: npm run test:e2e
+        env:
+          PLAYWRIGHT_BROWSER: webkit
+      - run: npm run lighthouse
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-validation
+          path: |
+            project/.lighthouseci/reports
+            project/test-results
+          include-hidden-files: true

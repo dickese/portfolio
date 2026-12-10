@@ -1,0 +1,46 @@
+---
+import { Picture } from "astro:assets";
+import artwork from "@/assets/hero/graphite.webp";
+---
+
+<div class="abstract-object" data-parallax aria-hidden="true">
+  <div class="artwork" data-parallax-art>
+    <Picture
+      src={artwork}
+      alt=""
+      widths={[360, 600, 880, 1200]}
+      formats={["avif"]}
+      fallbackFormat="webp"
+      sizes="(min-width: 1280px) 560px, (min-width: 900px) 48vw, 94vw"
+      priority
+    />
+  </div>
+</div>
+<style>
+  .abstract-object {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    position: relative;
+  }
+  .artwork {
+    width: 100%;
+    mix-blend-mode: screen;
+    transition: transform var(--motion-normal) var(--motion-easing);
+    pointer-events: none;
+  }
+  .artwork :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    mask-image: radial-gradient(
+      ellipse 76% 74% at 50% 50%,
+      black 40%,
+      transparent 75%
+    );
+  }
+</style>
+<script>
+  import { installParallax } from "@/scripts/parallax";
+  installParallax();
+</script>

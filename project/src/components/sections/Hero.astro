@@ -1,0 +1,87 @@
+---
+import { ArrowUpRight, FileText } from "@lucide/astro";
+import Section from "@/components/layout/Section.astro";
+import Button from "@/components/ui/Button.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import AbstractObject from "@/components/effects/AbstractObject.astro";
+import { profile } from "@/data/profile";
+---
+
+<Section id="home" class="hero" innerClass="hero-inner">
+  <div class="hero-copy">
+    <p class="eyebrow">{profile.role}</p>
+    <h1>Building systems.<br />Creating impact.</h1>
+    <p class="summary">I’m {profile.name}. {profile.summary}</p>
+    <div class="actions">
+      <Button href="#work"
+        >Explore my work <ArrowUpRight size={18} aria-hidden="true" /></Button
+      >
+      {
+        profile.resume && (
+          <Button href={profile.resume} variant="secondary">
+            <FileText size={18} aria-hidden="true" /> Résumé
+          </Button>
+        )
+      }
+    </div>
+    {
+      (profile.socials.length > 0 || profile.email) && (
+        <div class="actions">
+          {profile.socials.map(({ href, label }) => (
+            <TextLink {href} arrow={false}>
+              {label}
+            </TextLink>
+          ))}
+          {profile.email && (
+            <TextLink href={"mailto:" + profile.email} arrow={false}>
+              Email
+            </TextLink>
+          )}
+        </div>
+      )
+    }
+  </div>
+  <AbstractObject />
+</Section>
+<style>
+  :global(.hero) {
+    padding-block: clamp(2.8rem, 6vw, 6rem) var(--spacing-xl);
+    background: radial-gradient(
+      ellipse at 76% 82%,
+      var(--color-accent-tint),
+      transparent 60%
+    );
+  }
+  :global(.hero-inner) {
+    display: grid;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+  }
+  .hero-copy h1 {
+    text-wrap: wrap;
+  }
+  .summary {
+    margin-block: var(--spacing-md) var(--spacing-lg);
+    max-width: 51ch;
+    font-size: var(--typography-size-lead);
+  }
+  @media (min-width: 900px) {
+    :global(.hero) {
+      display: grid;
+      align-items: center;
+      min-height: max(31rem, calc(var(--layout-hero-min-height) - 4.5rem));
+    }
+    :global(.hero-inner) {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 359px) {
+    .hero-copy h1 {
+      font-size: clamp(1.9rem, 10.6vw, 2.5rem);
+    }
+  }
+</style>

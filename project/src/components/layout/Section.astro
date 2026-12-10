@@ -1,0 +1,14 @@
+---
+import Container from "./Container.astro";
+interface Props {
+  id?: string;
+  alt?: boolean;
+  class?: string;
+  innerClass?: string;
+}
+const { id, alt, class: className, innerClass } = Astro.props;
+---
+
+<section id={id} class:list={["section", { "section-alt": alt }, className]}>
+  <Container class={innerClass}><slot /></Container>
+</section>

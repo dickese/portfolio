@@ -1,0 +1,36 @@
+---
+interface Props {
+  label: string;
+  description: string;
+}
+const { label, description } = Astro.props;
+---
+
+<details class="tooltip">
+  <summary>{label}</summary>
+  <p>{description}</p>
+</details>
+<style>
+  details {
+    position: relative;
+  }
+  summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  p {
+    position: absolute;
+    z-index: 2;
+    min-width: min(14rem, 65vw);
+    padding: var(--spacing-sm);
+    border: 1px solid var(--outline);
+    background: var(--color-surface);
+    border-radius: var(--radius-button);
+  }
+</style>

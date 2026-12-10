@@ -1,0 +1,49 @@
+---
+import { Box, Sparkles, Layers, Shield } from "@lucide/astro";
+import Section from "@/components/layout/Section.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import Accordion from "@/components/ui/Accordion.astro";
+const domains = [
+  {
+    title: "Backend Engineering",
+    icon: Box,
+    description:
+      "Backend work includes sleep and hydration log processing for VitaLoom and versioned topic management for EngoLearn.",
+  },
+  {
+    title: "Applied Artificial Intelligence",
+    icon: Sparkles,
+    description:
+      "EngoLearn uses a speech-to-text, language model, and text-to-speech pipeline. VitaLoom uses retrieval-augmented generation for FAQs and tool calling for personalized responses.",
+  },
+  {
+    title: "Software Architecture",
+    icon: Layers,
+    description:
+      "I’m interested in how systems evolve as features and data change. In EngoLearn, my work included versioning topic data.",
+  },
+  {
+    title: "Security & Data Privacy",
+    icon: Shield,
+    description:
+      "My work includes authentication and authorization for EngoLearn, and personalized tool calling governed by VitaLoom’s data privacy policies.",
+  },
+];
+---
+
+<Section id="expertise" innerClass="split">
+  <SectionHeading
+    eyebrow="Engineering focus"
+    title="The areas I focus on to build better products."
+  />
+  <div>
+    {
+      domains.map(({ title, icon: Icon, description }, index) => (
+        <Accordion {title} name="engineering-focus" open={index === 0}>
+          <Icon slot="icon" size={20} aria-hidden="true" />
+          <p>{description}</p>
+        </Accordion>
+      ))
+    }
+  </div>
+</Section>

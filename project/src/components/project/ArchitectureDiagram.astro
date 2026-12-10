@@ -1,0 +1,85 @@
+---
+import { ChevronRight } from "@lucide/astro";
+interface Props {
+  flows: { label: string; steps: string[] }[];
+}
+const { flows } = Astro.props;
+---
+
+<div class="architecture">
+  {
+    flows.map((flow) => (
+      <figure class="diagram surface" aria-label={flow.label}>
+        <figcaption>{flow.label}</figcaption>
+        <ol style={`--step-count: ${flow.steps.length}`}>
+          {flow.steps.map((step, index) => (
+            <li>
+              {step}
+              {index < flow.steps.length - 1 && (
+                <ChevronRight class="arrow" size={15} aria-hidden="true" />
+              )}
+            </li>
+          ))}
+        </ol>
+      </figure>
+    ))
+  }
+</div>
+
+<style>
+  .architecture {
+    display: grid;
+    gap: var(--spacing-md);
+    min-width: 0;
+    container-type: inline-size;
+  }
+  .diagram {
+    min-width: 0;
+    margin: 0;
+    padding: var(--spacing-lg);
+    background-image: var(--effect-ambient-glow);
+  }
+  figcaption {
+    margin-bottom: var(--spacing-md);
+    color: var(--color-foreground);
+    font-weight: 600;
+  }
+  ol {
+    display: grid;
+    gap: var(--spacing-md);
+  }
+  li {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 3.25rem;
+    padding: var(--spacing-sm);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-button);
+    background: var(--color-accent-tint);
+    color: var(--color-foreground);
+    text-align: center;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+  .arrow {
+    position: absolute;
+    left: 50%;
+    bottom: -1rem;
+    transform: translateX(-50%) rotate(90deg);
+    color: var(--color-accent);
+  }
+  @container (min-width: 35rem) {
+    ol {
+      grid-template-columns: repeat(var(--step-count), minmax(0, 1fr));
+    }
+    li {
+      min-height: 4.5rem;
+    }
+    .arrow {
+      left: 100%;
+      bottom: 50%;
+      transform: translateY(50%);
+    }
+  }
+</style>

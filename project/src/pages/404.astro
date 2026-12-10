@@ -1,0 +1,18 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/layout/Section.astro";
+import Button from "@/components/ui/Button.astro";
+---
+
+<BaseLayout
+  title="Page not found | Duc Nguyen"
+  description="Return to the Dark Ocean portfolio."
+  noindex
+>
+  <Section innerClass="flow">
+    <p class="eyebrow">404</p>
+    <h1>Page not found.</h1>
+    <p>Find the case studies from the portfolio homepage.</p>
+    <Button href="/#work">Back to selected work</Button>
+  </Section>
+</BaseLayout>

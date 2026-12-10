@@ -1,0 +1,34 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+interface Props {
+  href: string;
+  prefetch?: boolean;
+  arrow?: boolean;
+}
+const { href, prefetch, arrow = true } = Astro.props;
+---
+
+<a href={href} data-astro-prefetch={prefetch ? "hover" : undefined}
+  ><slot />{arrow && <ArrowUpRight size={16} aria-hidden="true" />}</a
+>
+<style>
+  a {
+    min-height: 44px;
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--color-accent);
+    font-weight: 600;
+    text-underline-offset: 0.22em;
+  }
+  a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+  a :global(svg) {
+    transition: transform var(--motion-normal) var(--motion-easing);
+  }
+  a:is(:hover, :focus-visible) :global(svg) {
+    transform: translate(2px, -2px);
+  }
+</style>

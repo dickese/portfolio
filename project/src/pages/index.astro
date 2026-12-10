@@ -1,0 +1,134 @@
+---
+import { getCollection } from "astro:content";
+import { Activity, Shield, Sparkles } from "@lucide/astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/layout/Section.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import FeaturedProject from "@/components/project/FeaturedProject.astro";
+import Tag from "@/components/ui/Tag.astro";
+import Timeline from "@/components/ui/Timeline.astro";
+import Hero from "@/components/sections/Hero.astro";
+import EngineeringFocus from "@/components/sections/EngineeringFocus.astro";
+import Contact from "@/components/sections/Contact.astro";
+import { profile } from "@/data/profile";
+import { toolkit } from "@/data/toolkit";
+const projects = (await getCollection("projects")).sort(
+  (a, b) => Number(b.data.featured) - Number(a.data.featured),
+);
+const icons = { activity: Activity, shield: Shield, sparkles: Sparkles };
+---
+
+<BaseLayout
+  title="Duc Nguyen | Software Engineer"
+  description={profile.summary}
+>
+  <Hero />
+  <Section id="about" alt innerClass="split about-split">
+    <SectionHeading eyebrow="About" title="More than just writing code." />
+    <div class="about flow">
+      <p>
+        I’m interested in the backend architecture that makes software reliable
+        and maintainable, and in applying AI where it can make a product more
+        useful.
+      </p>
+      <ul class="tags" aria-label="Engineering interests">
+        <li><Tag label="Backend engineering" /></li><li>
+          <Tag label="Applied AI" />
+        </li>
+      </ul>
+    </div>
+  </Section>
+  <EngineeringFocus />
+  <Section id="work" alt innerClass="flow">
+    <SectionHeading
+      eyebrow="Selected work"
+      title="Projects that turn ideas into impact."
+    />
+    {projects.map((project) => <FeaturedProject {project} />)}
+  </Section>
+  <Section id="toolkit" innerClass="split">
+    <SectionHeading
+      eyebrow="Technical toolkit"
+      title="The toolkit I use to build."
+    />
+    <div class="toolkit">
+      {
+        toolkit.map(({ title, icon, tags }) => {
+          const Icon = icons[icon];
+          return (
+            <div class="surface group">
+              <>
+                <h3>
+                  <Icon size={20} aria-hidden="true" />
+                  {title}
+                </h3>
+                <ul class="tags">
+                  {tags.map((label) => (
+                    <li>
+                      <Tag {label} />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            </div>
+          );
+        })
+      }
+    </div>
+  </Section>
+  {
+    profile.journey.length > 0 && (
+      <Section id="journey" alt innerClass="split">
+        <>
+          <SectionHeading
+            eyebrow="Journey"
+            title="A path of continuous learning and building."
+          />
+          <Timeline entries={profile.journey} />
+        </>
+      </Section>
+    )
+  }
+  <Contact />
+</BaseLayout>
+<style>
+  .about p {
+    max-width: 57ch;
+    font-size: var(--typography-size-lead);
+  }
+  .toolkit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: var(--spacing-sm);
+  }
+  .group {
+    padding: var(--spacing-md);
+  }
+  .group h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 1rem;
+    letter-spacing: -0.015em;
+    margin-block-end: var(--spacing-sm);
+  }
+  .group h3 svg {
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+  @media (min-width: 900px) {
+    :global(.about-split) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .about {
+      padding-inline-start: var(--spacing-xl);
+      border-inline-start: 1px solid var(--outline);
+    }
+  }
+</style>
+<script>
+  import { installClipboard } from "@/scripts/clipboard";
+  import { installReveal } from "@/scripts/reveal";
+  installReveal();
+  installClipboard();
+</script>

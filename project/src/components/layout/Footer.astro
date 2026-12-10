@@ -1,0 +1,74 @@
+---
+import { ArrowUp } from "@lucide/astro";
+import Container from "./Container.astro";
+import IconButton from "@/components/ui/IconButton.astro";
+import { profile, navigation } from "@/data/profile";
+const home = Astro.url.pathname === "/";
+---
+
+<footer>
+  <Container class="footer-inner">
+    <a class="brand" href="/" aria-label="Duc Nguyen home">duc<span>.</span></a>
+    <small>© {new Date().getUTCFullYear()} {profile.name}</small>
+    <nav aria-label="Footer">
+      {
+        navigation
+          .filter(({ id }) => id !== "home")
+          .map(({ id, label }) => (
+            <a href={home ? "#" + id : "/#" + id}>{label}</a>
+          ))
+      }
+      {profile.socials.map(({ href, label }) => <a href={href}>{label}</a>)}
+    </nav>
+    <IconButton href="#top" label="Back to top"
+      ><ArrowUp size={18} aria-hidden="true" /></IconButton
+    >
+  </Container>
+</footer>
+<style>
+  footer {
+    border-block-start: 1px solid var(--color-border);
+  }
+  :global(.footer-inner) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm) var(--spacing-lg);
+    padding-block: var(--spacing-md);
+  }
+  .brand {
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.07em;
+    min-height: 44px;
+    align-content: center;
+  }
+  .brand span {
+    color: var(--color-accent);
+  }
+  small {
+    color: var(--color-muted);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    margin-inline-start: auto;
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.9rem;
+  }
+  nav a:hover {
+    color: var(--color-accent);
+  }
+  @media (max-width: 639px) {
+    nav {
+      order: 1;
+      width: 100%;
+      margin-inline-start: 0;
+    }
+  }
+</style>

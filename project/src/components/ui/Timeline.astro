@@ -1,0 +1,45 @@
+---
+interface Props {
+  entries: { date: string; title: string; description: string }[];
+}
+const { entries } = Astro.props;
+---
+
+<ol>
+  {
+    entries.map(({ date, title, description }) => (
+      <li>
+        <>
+          <p class="date">{date}</p>
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </>
+      </li>
+    ))
+  }
+</ol>
+<style>
+  ol {
+    margin-inline-start: var(--spacing-sm);
+    border-inline-start: 1px solid var(--outline);
+  }
+  li {
+    position: relative;
+    padding: 0 0 var(--spacing-lg) var(--spacing-lg);
+  }
+  li:last-child {
+    padding-block-end: 0;
+  }
+  li::before {
+    content: "";
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+    position: absolute;
+    inset: 0.5rem auto auto -0.3rem;
+  }
+  .date {
+    color: var(--color-accent);
+  }
+</style>

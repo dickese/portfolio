@@ -1,0 +1,63 @@
+---
+import { Picture } from "astro:assets";
+import engo from "@/assets/projects/engolearn.webp";
+import vita from "@/assets/projects/vitaloom.webp";
+interface Props {
+  slug: string;
+  eager?: boolean;
+}
+const { slug, eager = false } = Astro.props;
+const artwork = slug === "engolearn" ? engo : vita;
+---
+
+<figure
+  class:list={["project-visual", slug]}
+  style={`--asset-aspect: ${artwork.width / artwork.height}`}
+>
+  <Picture
+    src={artwork}
+    alt=""
+    widths={[320, 520, 760]}
+    sizes="(min-width: 1280px) 600px, (min-width: 900px) 48vw, 90vw"
+    formats={["avif"]}
+    fallbackFormat="webp"
+    loading={eager ? "eager" : "lazy"}
+    fetchpriority={eager ? "high" : "auto"}
+  />
+  <figcaption>Concept illustration</figcaption>
+</figure>
+<style>
+  figure {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    display: grid;
+    align-items: center;
+  }
+  figure :global(img) {
+    display: block;
+    width: min(
+      100%,
+      calc(var(--project-art-height, 28rem) * var(--asset-aspect))
+    );
+    margin-inline: auto;
+    height: auto;
+    object-fit: contain;
+    mix-blend-mode: screen;
+    mask-image: radial-gradient(
+      ellipse 76% 80% at 50% 50%,
+      black 42%,
+      transparent 72%
+    );
+  }
+  figcaption {
+    position: absolute;
+    bottom: var(--spacing-sm);
+    right: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-pill);
+    font-size: var(--typography-size-label);
+    background: var(--color-canvas);
+    color: var(--color-muted);
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+import TextLink from "@/components/ui/TextLink.astro";
+interface Props {
+  title: string;
+  summary: string;
+  href: string;
+}
+const { title, summary, href } = Astro.props;
+---
+
+<article class="surface flow">
+  <slot />
+  <h3>{title}</h3>
+  <p>{summary}</p>
+  <TextLink href={href} prefetch>View {title} case study</TextLink>
+</article>
+<style>
+  article {
+    padding: var(--spacing-lg);
+  }
+</style>

@@ -1,0 +1,135 @@
+---
+import { Menu } from "@lucide/astro";
+import { navigation } from "@/data/profile";
+const home = Astro.url.pathname === "/";
+---
+
+<header class="navbar" data-navbar data-home={home ? "true" : "false"}>
+  <a class="brand" href={home ? "#home" : "/"} aria-label="Duc Nguyen home"
+    >duc<span>.</span></a
+  >
+  <nav class="desktop" aria-label="Primary">
+    {
+      navigation.map(({ id, label }) => (
+        <a
+          href={home ? "#" + id : "/#" + id}
+          data-section={id}
+          aria-current={home && id === "home" ? "location" : undefined}
+        >
+          {label}
+        </a>
+      ))
+    }
+  </nav>
+  <details class="mobile" data-mobile-menu>
+    <summary aria-label="Menu" aria-controls="mobile-navigation"
+      ><Menu size={22} aria-hidden="true" /></summary
+    >
+    <nav id="mobile-navigation" aria-label="Primary">
+      {
+        navigation.map(({ id, label }) => (
+          <a
+            href={home ? "#" + id : "/#" + id}
+            data-section={id}
+            aria-current={home && id === "home" ? "location" : undefined}
+          >
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+  </details>
+</header>
+<style>
+  .navbar {
+    position: sticky;
+    z-index: 10;
+    top: var(--spacing-md);
+    width: max-content;
+    max-width: calc(100% - 2 * var(--gutter));
+    margin: var(--spacing-md) auto 0;
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-xs)
+      var(--spacing-lg);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-pill);
+    background: var(--color-section);
+  }
+  .brand {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.07em;
+  }
+  .brand span {
+    color: var(--color-accent);
+  }
+  .desktop {
+    display: flex;
+    gap: var(--spacing-xs);
+  }
+  nav a {
+    display: flex;
+    min-height: 44px;
+    padding-inline: var(--spacing-md);
+    align-items: center;
+    border-radius: var(--radius-pill);
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    transition:
+      background-color var(--motion-fast),
+      color var(--motion-fast);
+  }
+  nav a:is(:hover, :focus-visible) {
+    color: var(--color-foreground);
+  }
+  nav a[aria-current] {
+    background: var(--color-accent-tint);
+    color: var(--color-foreground);
+  }
+  .mobile {
+    display: none;
+  }
+  @media (max-width: 639px) {
+    .navbar {
+      width: auto;
+      justify-content: space-between;
+      margin-inline: var(--gutter);
+      padding-inline: var(--spacing-md) var(--spacing-sm);
+    }
+    .desktop {
+      display: none;
+    }
+    .mobile {
+      display: block;
+    }
+    .mobile summary {
+      list-style: none;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--outline);
+      border-radius: 50%;
+    }
+    .mobile summary::-webkit-details-marker {
+      display: none;
+    }
+    .mobile nav {
+      position: absolute;
+      inset: calc(100% + var(--spacing-sm)) 0 auto;
+      padding: var(--spacing-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-card);
+      background: var(--color-section);
+    }
+  }
+</style>
+<script>
+  import { installNavigation } from "@/scripts/navigation";
+  installNavigation();
+</script>
