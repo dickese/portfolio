@@ -25,3 +25,6 @@ portfolio/
 ```
 
 The application is not scaffolded yet. All files belong under artifacts/ for now. Concept and Astro static-first stack are approved; exact dimensions, content hierarchy, typography and motion timings are implementation defaults. TECH_STACK.md supersedes the earlier Next.js proposal. PERFORMANCE_SPEC.md defines measurable targets, not achieved results. Use TECHNICAL_ARCHITECTURE.md and DEPLOYMENT_SPEC.md when scaffolding. No live 3D or UI-framework hydration in MVP. Confirm personal details, project assets and technology claims before publication. Do not commit secrets, private health logs or unapproved internal material. No invented metrics.
+
+## Content enrichment (December 2026)
+See [content/README.md](content/README.md) for the confirmed personal profile, experience, skills, and enriched project narratives. These supersede earlier sample content. See [content/ASSET_MANIFEST.md](content/ASSET_MANIFEST.md) for product evidence and pending uploads. Preserve the implemented design and performance architecture.
