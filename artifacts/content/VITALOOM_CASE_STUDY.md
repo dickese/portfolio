@@ -28,4 +28,4 @@ Java, Spring Boot, React Native, Expo, MongoDB, Redis, Spring AI, Gemini, Docker
 ## Engineering perspective
 The project reflects my interest in data-centric intelligent applications balancing personalization, processing efficiency and responsible AI integration.
 
-Keep this case study compact; no need to repeat EngoLearn's deep technical narrative. Actual VitaLoom screenshots pending; maintain labeled conceptual visuals until supplied. Do not invent live demo or show real health records.
+Keep this case study compact; no need to repeat EngoLearn's deep technical narrative. Four user-provided UI illustrations and a 3:20 product walkthrough are available for manual import. Use the gallery and demo storyboard in [VITALOOM_MEDIA_SPEC.md](VITALOOM_MEDIA_SPEC.md), label illustrations as UI concepts, and distinguish team product context from personal ownership. Keep media optional until imported. Do not invent a live demo URL or show real health records.
