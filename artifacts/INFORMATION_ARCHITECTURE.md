@@ -24,3 +24,6 @@ Project hero → context/problem → individual contributions → architecture/d
 
 ## Navigation and behavior
 Semantic landmarks (header/nav/main/footer), skip link, unique anchor IDs, sticky-header scroll margin, active section via IntersectionObserver without hijacking scrolling. Case-study header links return to home anchors. Mobile nav closes on selection/Escape, restores focus, and exposes aria-expanded. Browser back/forward and direct URLs must work. Each route has unique title, description and social metadata. Missing routes show accessible 404 with Home link.
+
+## Static delivery and navigation enhancement
+Astro SSG builds all routes using Content Collections and getStaticPaths for case studies. Native anchors remain functional without JavaScript. Enable selective intent prefetch for case study links, native cross-document transitions when supported, and normal document navigation fallback. Do not require SPA routing. See TECHNICAL_ARCHITECTURE.md for lifecycle and focus/scroll handling.
