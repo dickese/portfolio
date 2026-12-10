@@ -1,0 +1,86 @@
+{
+  "name": "Dark Ocean",
+  "version": "1.0.0",
+  "color": {
+    "canvas": "#0B0D10",
+    "section": "#12151A",
+    "surface": "#1A1E25",
+    "border": "#282D36",
+    "foreground": "#F1F3F5",
+    "muted": "#929BA8",
+    "accent": "#7DAAFF",
+    "accentMuted": "#4269B0",
+    "accentTint": "#142139",
+    "focus": "#7DAAFF",
+    "primaryButtonText": "#0B0D10"
+  },
+  "typography": {
+    "family": {
+      "sans": "Geist, system-ui, sans-serif",
+      "mono": "Geist Mono, monospace"
+    },
+    "size": {
+      "hero": "clamp(2.5rem, 5vw, 4rem)",
+      "section": "clamp(2rem, 3.5vw, 2.5rem)",
+      "body": "1rem",
+      "lead": "1.125rem",
+      "label": "0.8125rem"
+    },
+    "lineHeight": {
+      "heading": 1.1,
+      "body": 1.65
+    },
+    "weight": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600
+    },
+    "tracking": {
+      "heading": "-0.04em",
+      "label": "0.08em"
+    }
+  },
+  "spacing": {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "16px",
+    "lg": "24px",
+    "xl": "32px",
+    "sectionMobile": "64px",
+    "sectionTablet": "80px",
+    "sectionDesktop": "112px",
+    "gutterMobile": "20px",
+    "gutterTablet": "32px",
+    "gutterDesktop": "64px"
+  },
+  "layout": {
+    "maxWidth": "1200px",
+    "breakpoints": {
+      "tablet": "640px",
+      "desktop": "1024px"
+    },
+    "heroMinHeight": "75vh"
+  },
+  "radius": {
+    "button": "10px",
+    "card": "16px",
+    "banner": "24px",
+    "pill": "9999px"
+  },
+  "effect": {
+    "navbarBlur": "16px",
+    "ambientGlow": "radial-gradient(ellipse, rgba(66,105,176,0.15), transparent 70%)",
+    "cardShadow": "0 8px 32px rgba(0,0,0,0.24)"
+  },
+  "motion": {
+    "fastMs": 150,
+    "normalMs": 250,
+    "slowMs": 500,
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "hoverTranslatePx": 3,
+    "hoverScale": 1.03,
+    "revealTranslatePx": 12,
+    "staggerMs": 70,
+    "floatDurationMs": 7000
+  }
+}
