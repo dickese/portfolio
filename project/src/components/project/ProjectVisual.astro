@@ -1,63 +1,58 @@
 ---
-import { Picture } from "astro:assets";
-import engo from "@/assets/projects/engolearn.webp";
-import vita from "@/assets/projects/vitaloom.webp";
+import { projectCover } from "@/data/project-images";
+import ProjectPicture from "./ProjectPicture.astro";
+
 interface Props {
   slug: string;
   eager?: boolean;
 }
+
 const { slug, eager = false } = Astro.props;
-const artwork = slug === "engolearn" ? engo : vita;
+const { images, fallback } = projectCover(slug);
+const available = images.filter((image) => image.src);
 ---
 
-<figure
-  class:list={["project-visual", slug]}
-  style={`--asset-aspect: ${artwork.width / artwork.height}`}
->
-  <Picture
-    src={artwork}
-    alt=""
-    widths={[320, 520, 760]}
-    sizes="(min-width: 1280px) 600px, (min-width: 900px) 48vw, 90vw"
-    formats={["avif"]}
-    fallbackFormat="webp"
-    loading={eager ? "eager" : "lazy"}
-    fetchpriority={eager ? "high" : "auto"}
-  />
-  <figcaption>Concept illustration</figcaption>
-</figure>
+{
+  available.length ? (
+    <div class:list={["project-visual", { paired: available.length > 1 }]}>
+      {available.map((image, index) => (
+        <ProjectPicture {image} eager={eager && index === 0} />
+      ))}
+    </div>
+  ) : (
+    fallback && (
+      <div class="project-visual">
+        <ProjectPicture
+          image={{
+            src: fallback,
+            alt: "",
+            caption: "Concept artwork",
+            variant: "concept",
+          }}
+          {eager}
+        />
+      </div>
+    )
+  )
+}
 <style>
-  figure {
-    position: relative;
+  .project-visual {
     min-width: 0;
-    margin: 0;
+  }
+  .paired {
     display: grid;
-    align-items: center;
-  }
-  figure :global(img) {
-    display: block;
-    width: min(
-      100%,
-      calc(var(--project-art-height, 28rem) * var(--asset-aspect))
-    );
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(0.5rem, 2vw, 1.25rem);
+    max-width: 31.25rem;
     margin-inline: auto;
-    height: auto;
-    object-fit: contain;
-    mix-blend-mode: screen;
-    mask-image: radial-gradient(
-      ellipse 76% 80% at 50% 50%,
-      black 42%,
-      transparent 72%
-    );
   }
-  figcaption {
-    position: absolute;
-    bottom: var(--spacing-sm);
-    right: var(--spacing-sm);
-    padding: var(--spacing-xs) var(--spacing-sm);
-    border-radius: var(--radius-pill);
-    font-size: var(--typography-size-label);
-    background: var(--color-canvas);
-    color: var(--color-muted);
+  @media (max-width: 419px) {
+    .paired {
+      grid-template-columns: 1fr;
+    }
+    .paired :global(figure:nth-child(2)) {
+      display: none;
+    }
   }
 </style>

@@ -8,25 +8,25 @@ const domains = [
     title: "Backend Engineering",
     icon: Box,
     description:
-      "Backend work includes sleep and hydration log processing for VitaLoom and versioned topic management for EngoLearn.",
+      "In VitaLoom, I worked on health log processing and aggregation. In EngoLearn, I contributed to versioned learning content and business workflows.",
   },
   {
     title: "Applied Artificial Intelligence",
     icon: Sparkles,
     description:
-      "EngoLearn uses a speech-to-text, language model, and text-to-speech pipeline. VitaLoom uses retrieval-augmented generation for FAQs and tool calling for personalized responses.",
+      "My project work spans EngoLearn’s real-time speech pipeline and assessment, plus VitaLoom’s RAG-based FAQs and native tool calling for personalized assistance.",
   },
   {
     title: "Software Architecture",
     icon: Layers,
     description:
-      "I’m interested in how systems evolve as features and data change. In EngoLearn, my work included versioning topic data.",
+      "I’m interested in translating business requirements into features, shaping modular boundaries and data flows, and understanding the trade-offs behind versioned topic publication in EngoLearn.",
   },
   {
     title: "Security & Data Privacy",
     icon: Shield,
     description:
-      "My work includes authentication and authorization for EngoLearn, and personalized tool calling governed by VitaLoom’s data privacy policies.",
+      "My contributions include EngoLearn authentication and authorization, and VitaLoom’s consent, backend authorization, and domain checks for access to personal data.",
   },
 ];
 ---
@@ -36,7 +36,16 @@ const domains = [
     eyebrow="Engineering focus"
     title="The areas I focus on to build better products."
   />
-  <div>
+  <div class="focus-content">
+    <div class="philosophy">
+      <h3>Human-led. AI-powered.</h3>
+      <p>
+        I’m interested in structured AI-assisted workflows that automate
+        repetitive tasks and support research, implementation, and validation.
+        People remain responsible for requirements, security, architecture, and
+        product decisions.
+      </p>
+    </div>
     {
       domains.map(({ title, icon: Icon, description }, index) => (
         <Accordion {title} name="engineering-focus" open={index === 0}>
@@ -47,3 +56,17 @@ const domains = [
     }
   </div>
 </Section>
+<style>
+  .philosophy {
+    margin-block-end: var(--spacing-lg);
+    padding-inline: var(--spacing-md);
+    border-inline-start: 2px solid var(--color-accent);
+  }
+  .philosophy h3 {
+    margin: 0 0 var(--spacing-xs);
+    font-size: 1.0625rem;
+  }
+  .philosophy p {
+    margin: 0;
+  }
+</style>

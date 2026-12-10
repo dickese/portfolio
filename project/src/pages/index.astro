@@ -1,6 +1,5 @@
 ---
 import { getCollection } from "astro:content";
-import { Activity, Shield, Sparkles } from "@lucide/astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Section from "@/components/layout/Section.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
@@ -11,25 +10,43 @@ import Hero from "@/components/sections/Hero.astro";
 import EngineeringFocus from "@/components/sections/EngineeringFocus.astro";
 import Contact from "@/components/sections/Contact.astro";
 import { profile } from "@/data/profile";
-import { toolkit } from "@/data/toolkit";
+import { coreTechnologies, toolkit } from "@/data/toolkit";
 const projects = (await getCollection("projects")).sort(
   (a, b) => Number(b.data.featured) - Number(a.data.featured),
 );
-const icons = { activity: Activity, shield: Shield, sparkles: Sparkles };
 ---
 
 <BaseLayout
-  title="Duc Nguyen | Software Engineer"
+  title={`${profile.name} | ${profile.role}`}
   description={profile.summary}
 >
   <Hero />
   <Section id="about" alt innerClass="split about-split">
-    <SectionHeading eyebrow="About" title="More than just writing code." />
+    <div>
+      <SectionHeading eyebrow="About" title="More than just writing code." />
+      <article class="internship" aria-labelledby="internship-title">
+        <p class="internship-duration">{profile.internship.duration}</p>
+        <h3 id="internship-title">{profile.internship.title}</h3>
+        <p>{profile.internship.description}</p>
+      </article>
+    </div>
     <div class="about flow">
       <p>
-        I’m interested in the backend architecture that makes software reliable
-        and maintainable, and in applying AI where it can make a product more
-        useful.
+        I’m <strong>{profile.fullName}</strong>, a final-year Software
+        Engineering student at the {profile.education.institution}. I’m
+        interested in backend engineering, applied AI, and how solution
+        architecture connects business requirements with reliable software.
+      </p>
+      <p>
+        Through my Java developer internship and collaborative academic
+        projects, I’ve gained practical experience in software development, AI
+        integration, application security, and data processing. I hope to grow
+        toward building AI systems that make useful applications more capable
+        and accessible.
+      </p>
+      <p class="about-meta">
+        {profile.careerDirection} · {profile.education.program}, IUH ·
+        {profile.education.period}
       </p>
       <ul class="tags" aria-label="Engineering interests">
         <li><Tag label="Backend engineering" /></li><li>
@@ -51,29 +68,32 @@ const icons = { activity: Activity, shield: Shield, sparkles: Sparkles };
       eyebrow="Technical toolkit"
       title="The toolkit I use to build."
     />
-    <div class="toolkit">
-      {
-        toolkit.map(({ title, icon, tags }) => {
-          const Icon = icons[icon];
-          return (
+    <div class="toolkit-content">
+      <div class="core-toolkit" aria-label="Core technologies">
+        <p class="eyebrow">Core technologies</p>
+        <ul class="core-list">
+          {coreTechnologies.map((technology) => <li>{technology}</li>)}
+        </ul>
+      </div>
+      <p class="toolkit-note">
+        Supporting technologies documented across collaborative team projects.
+      </p>
+      <div class="toolkit">
+        {
+          toolkit.map(({ title, tags }) => (
             <div class="surface group">
-              <>
-                <h3>
-                  <Icon size={20} aria-hidden="true" />
-                  {title}
-                </h3>
-                <ul class="tags">
-                  {tags.map((label) => (
-                    <li>
-                      <Tag {label} />
-                    </li>
-                  ))}
-                </ul>
-              </>
+              <h3>{title}</h3>
+              <ul class="tags">
+                {tags.map((label) => (
+                  <li>
+                    <Tag {label} />
+                  </li>
+                ))}
+              </ul>
             </div>
-          );
-        })
-      }
+          ))
+        }
+      </div>
     </div>
   </Section>
   {
@@ -92,6 +112,15 @@ const icons = { activity: Activity, shield: Shield, sparkles: Sparkles };
   <Contact />
 </BaseLayout>
 <style>
+  .internship {
+    margin-block-start: var(--spacing-lg);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+  .internship-duration {
+    color: var(--color-accent);
+  }
   .about p {
     max-width: 57ch;
     font-size: var(--typography-size-lead);
@@ -101,20 +130,45 @@ const icons = { activity: Activity, shield: Shield, sparkles: Sparkles };
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
     gap: var(--spacing-sm);
   }
+  .toolkit-content {
+    min-width: 0;
+  }
+  .core-toolkit {
+    margin-block-end: var(--spacing-md);
+  }
+  .core-toolkit .eyebrow {
+    margin-block-end: var(--spacing-sm);
+  }
+  .core-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .core-list li {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid
+      color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+    border-radius: var(--radius-button);
+    background: var(--color-accent-tint);
+    font-weight: var(--typography-weight-semibold);
+  }
+  .toolkit-note {
+    margin-block: 0 var(--spacing-sm);
+    font-size: var(--typography-size-label);
+  }
   .group {
     padding: var(--spacing-md);
   }
   .group h3 {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-sm);
     font-size: 1rem;
     letter-spacing: -0.015em;
     margin-block-end: var(--spacing-sm);
   }
-  .group h3 svg {
-    color: var(--color-accent);
-    flex-shrink: 0;
+  .about-meta {
+    font-size: var(--typography-size-label);
   }
   @media (min-width: 900px) {
     :global(.about-split) {

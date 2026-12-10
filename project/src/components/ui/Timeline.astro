@@ -1,6 +1,10 @@
 ---
 interface Props {
-  entries: { date: string; title: string; description: string }[];
+  entries: {
+    date: string;
+    title: string;
+    description: string;
+  }[];
 }
 const { entries } = Astro.props;
 ---
@@ -9,11 +13,9 @@ const { entries } = Astro.props;
   {
     entries.map(({ date, title, description }) => (
       <li>
-        <>
-          <p class="date">{date}</p>
-          <h3>{title}</h3>
-          <p>{description}</p>
-        </>
+        <p class="date">{date}</p>
+        <h3>{title}</h3>
+        <p>{description}</p>
       </li>
     ))
   }

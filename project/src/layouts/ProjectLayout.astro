@@ -3,8 +3,13 @@ import type { CollectionEntry } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import ProjectVisual from "@/components/project/ProjectVisual.astro";
+import ProjectPicture from "@/components/project/ProjectPicture.astro";
 import ArchitectureDiagram from "@/components/project/ArchitectureDiagram.astro";
+import SpeakingArchitecture from "@/components/project/SpeakingArchitecture.astro";
+import ProjectDemo from "@/components/project/ProjectDemo.astro";
 import Button from "@/components/ui/Button.astro";
+import { profile } from "@/data/profile";
+import { projectImages } from "@/data/project-images";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -18,24 +23,41 @@ const {
   summary,
   organization,
   tags,
+  duration,
+  role,
+  teamSize,
+  projectType,
+  stack,
+  sources,
   context,
   contributions,
+  sections,
   flows,
   highlights,
+  perspective,
+  demo,
 } = project.data;
 ---
 
-<BaseLayout title={`${title} case study`} description={summary}>
+<BaseLayout
+  title={`${title} case study | ${profile.name}`}
+  description={summary}
+>
   <article class="case-study">
     <section class="case-hero section">
       <div class="container">
         <a class="back-link" href="/#work">← <span>Back to all work</span></a>
         <div class="split hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Case study</p>
+            <p class="eyebrow">{projectType}</p>
             <h1>{title}</h1>
             <p class="subtitle">{subtitle}</p>
             <p class="summary">{summary}</p>
+            <dl class="project-facts">
+              <div><dt>Duration</dt><dd>{duration}</dd></div>
+              <div><dt>Team</dt><dd>Team of {teamSize}</dd></div>
+              <div><dt>Role</dt><dd>{role}</dd></div>
+            </dl>
             <ul class="tags" aria-label="Project topics">
               {tags.map((tag) => <li>{tag}</li>)}
             </ul>
@@ -46,7 +68,13 @@ const {
               <Button href="/#work" variant="secondary">All projects</Button>
             </div>
           </div>
-          <ProjectVisual slug={project.id} eager />
+          {
+            demo ? (
+              <ProjectDemo {demo} {title} compact />
+            ) : (
+              <ProjectVisual slug={project.id} eager />
+            )
+          }
         </div>
       </div>
     </section>
@@ -55,15 +83,15 @@ const {
       <div class="container split reading-section">
         <SectionHeading
           eyebrow="Contributions"
-          title="What I worked on"
+          title="My role and ownership"
           description={context}
         />
         <ul class="contribution-list">
           {
-            contributions.map((item) => (
+            contributions.map(({ title, description }) => (
               <li>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
+                <h3>{title}</h3>
+                <p>{description}</p>
               </li>
             ))
           }
@@ -71,35 +99,98 @@ const {
       </div>
     </section>
 
-    <section class="section section-alt">
-      <div class="container">
-        <div class="split diagram-heading">
-          <SectionHeading
-            eyebrow="Architecture"
-            title="How the features fit together"
-            description="Conceptual flows based on the documented capabilities."
-          />
-          <ArchitectureDiagram flows={flows} />
-        </div>
-      </div>
-    </section>
+    {
+      sections?.map((section, index) => {
+        const images =
+          section.images
+            ?.map((key) => projectImages[key])
+            .filter(({ src }) => src) ?? [];
+        return (
+          <section
+            class:list={["section", { "section-alt": index % 2 === 1 }]}
+            id={section.id}
+          >
+            <div class="container feature flow">
+              <h2>{section.title}</h2>
+              <div class="feature-copy flow">
+                {section.paragraphs.map((paragraph) => (
+                  <p>{paragraph}</p>
+                ))}
+              </div>
+              {images.length > 0 && (
+                <div
+                  class:list={[
+                    "gallery",
+                    { "gallery-paired": images.length > 1 },
+                  ]}
+                >
+                  {images.map((image) => (
+                    <ProjectPicture {image} detail />
+                  ))}
+                </div>
+              )}
+              {section.diagram === "speaking" && <SpeakingArchitecture />}
+              {section.diagram === "flow" && flows?.length && (
+                <ArchitectureDiagram {flows} />
+              )}
+            </div>
+          </section>
+        );
+      })
+    }
+
+    {
+      highlights?.length && (
+        <section class="section section-alt">
+          <div class="container split reading-section">
+            <SectionHeading
+              eyebrow="Implementation"
+              title="Engineering highlights"
+            />
+            <ul class="highlight-list">
+              {highlights.map(({ title, description }) => (
+                <li>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )
+    }
+
+    {demo && <ProjectDemo {demo} {title} />}
 
     <section class="section">
       <div class="container split reading-section">
         <SectionHeading
-          eyebrow="Implementation"
-          title="Engineering highlights"
+          eyebrow="Reflection"
+          title="Engineering perspective"
+          description={perspective}
         />
-        <ul class="highlight-list">
+        <div class="flow project-references">
+          <div class="flow">
+            <h3>Team technology stack</h3>
+            <ul class="tags" aria-label="Team technology stack">
+              {stack.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
           {
-            highlights.map((item) => (
-              <li>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </li>
-            ))
+            sources?.length && (
+              <div class="flow">
+                <h3>Project sources</h3>
+                <ul class="source-links">
+                  {sources.map(({ label, href }) => (
+                    <li>
+                      <a {href}>{label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
           }
-        </ul>
+        </div>
       </div>
     </section>
 
@@ -117,8 +208,53 @@ const {
     </section>
   </article>
 </BaseLayout>
-
 <style>
+  .project-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm) var(--spacing-lg);
+    margin-block: 0 var(--spacing-lg);
+  }
+  .project-facts dt {
+    color: var(--color-muted);
+    font-size: var(--typography-size-label);
+  }
+  .project-facts dd {
+    font-weight: 500;
+  }
+  .feature {
+    max-width: 56rem;
+  }
+  .feature-copy {
+    max-width: 72ch;
+  }
+  .feature > .gallery,
+  .feature > :global(figure) {
+    margin-block-start: var(--spacing-xl);
+  }
+  .gallery {
+    max-width: 49rem;
+  }
+  .gallery-paired {
+    display: grid;
+    gap: var(--spacing-md);
+  }
+  @media (min-width: 480px) {
+    .gallery-paired {
+      max-width: 31.25rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+  .source-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm) var(--spacing-md);
+  }
+  .source-links a {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
   .case-hero {
     padding-block-start: 2.5rem;
   }
@@ -181,8 +317,7 @@ const {
     gap: clamp(2rem, 6vw, 5rem);
   }
   @media (min-width: 900px) {
-    .reading-section,
-    .diagram-heading {
+    .reading-section {
       grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
     }
   }
@@ -210,10 +345,6 @@ const {
   .highlight-list p {
     margin: 0;
     color: var(--color-muted);
-  }
-  .diagram-heading {
-    align-items: start;
-    gap: 2rem;
   }
   .next-section {
     padding-block-start: 2rem;
@@ -250,8 +381,7 @@ const {
       padding-block-start: 1.5rem;
     }
     .hero-grid,
-    .reading-section,
-    .diagram-heading {
+    .reading-section {
       grid-template-columns: 1fr;
     }
     .contribution-list,

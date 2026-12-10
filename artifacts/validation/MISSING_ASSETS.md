@@ -1,14 +1,14 @@
-# Missing assets and launch content
+# Missing assets and launch items
 
-| Input | Current treatment |
+| Input or decision | Status |
 | --- | --- |
-| EngoLearn and VitaLoom product screenshots | Original conceptual device illustrations with visible captions. Replace with approved, sanitized screenshots before public launch. |
-| Confirmed name presentation | The preview uses Duc Nguyen, the draft display name in PROJECT_CONTENT.md. |
-| Contact email, personal GitHub and LinkedIn, résumé | Links are conditional. The contact panel returns visitors to selected work until there is a verified destination. Copy email and live status behavior are available when an email is configured. |
-| Dated education, experience and milestones | Journey and its navigation item are conditional. |
-| Project demos, specific repositories | The case studies link to the organization URLs supplied in the content brief. |
-| Actual architecture, implementation trade-offs and project outcomes | The diagrams show documented capabilities conceptually. Detailed system internals, trade-offs, measured outcomes and personal learnings await confirmation. |
-| Platform and language toolkit claims | Toolkit lists only supplied speech, AI and security capabilities. |
-| Portrait and canonical production domain | Optional portrait omitted. Canonical and sitemap URLs await the production domain. |
+| Original Speaking AI diagram | Missing. The EngoLearn case study uses an accessible SVG derived from documented flows. |
+| Résumé PDF | Missing. The hero action is omitted pending an approved PDF. |
+| Portrait | Optional and not supplied. The approved editorial layout uses the existing typography and abstract hero artwork. |
+| Long Van System Solution internship dates | Pending. The About card uses the confirmed two-month duration. |
+| Video hosting | Pending. The original MP4 works through local static preview. Choose and confirm a hosting source before enabling walkthrough playback on Vercel. |
+| Publication and media privacy | Pending. Review full-resolution frames, account details, chats, sample health values, and audio for unintended personal data and permissions. |
+| Audio and captions | Chrome confirmed one audio track. A visual chapter summary is supplied. Verify narration and prepare captions or a faithful transcript if present before publication. |
+| Production domain | Pending. Check canonical metadata and production preview once a public domain is chosen. |
 
-The three supplied design references were available and visually inspected. There is one dedicated case-study reference. Its layout informed both case studies.
+The previous phase's draft identity, contact, product media, technical narrative, and Journey omissions have been addressed in the current implementation. See the [enrichment report](content-enrichment/IMPLEMENTATION_REPORT.md).

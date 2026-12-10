@@ -63,10 +63,13 @@ for (const route of routes) {
         fullPage: true,
         animations: "disabled",
       });
-      if (route.path === "/") {
+      {
         await page.setViewportSize({ width: 375, height: 812 });
         await page.screenshot({
-          path: resolve(folder, "homepage-mobile.png"),
+          path: resolve(
+            folder,
+            route.file.replace("-desktop", "-mobile") + ".png",
+          ),
           fullPage: true,
           animations: "disabled",
         });

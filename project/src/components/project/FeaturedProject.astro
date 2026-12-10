@@ -24,7 +24,9 @@ const ProjectIcon = id === "engolearn" ? BookOpen : Leaf;
         ><ProjectIcon size={22} aria-hidden="true" /></span
       ><h3>{data.title}</h3>
     </div>
-    <p>{data.subtitle}.</p>
+    <p class="project-subtitle">{data.subtitle}</p>
+    <p class="project-meta">{data.duration} · Team of {data.teamSize}</p>
+    <p>{data.summary}</p>
     <ul class="tags" aria-label="Project features">
       {
         data.tags.map((label) => (
@@ -52,6 +54,12 @@ const ProjectIcon = id === "engolearn" ? BookOpen : Leaf;
         transparent 62%
       ),
       var(--color-section);
+  }
+  .project-subtitle {
+    color: var(--color-foreground);
+  }
+  .project-meta {
+    font-size: var(--typography-size-label);
   }
   .banner + .banner {
     margin-block-start: var(--spacing-lg);
@@ -91,6 +99,7 @@ const ProjectIcon = id === "engolearn" ? BookOpen : Leaf;
   }
   .visual {
     overflow: clip;
+    padding: clamp(1rem, 3vw, 2rem);
     transition: transform var(--motion-normal) var(--motion-easing);
   }
   .visual {

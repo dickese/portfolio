@@ -1,0 +1,273 @@
+---
+import { Play } from "@lucide/astro";
+import { Picture } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+
+type Demo = NonNullable<CollectionEntry<"projects">["data"]["demo"]>;
+interface Props {
+  demo: Demo;
+  title: string;
+  compact?: boolean;
+}
+const { demo, title, compact = false } = Astro.props;
+const Wrapper = compact ? "div" : "section";
+const label = compact ? "demo" : "walkthrough";
+const source: string = import.meta.env.PORTFOLIO_RESOLVED_DEMO_URL;
+const poster = Object.values(
+  import.meta.glob<ImageMetadata>("../../assets/vitaloom/demo-poster.webp", {
+    eager: true,
+    import: "default",
+  }),
+)[0];
+const time = (seconds: number) =>
+  `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+---
+
+{
+  source && (
+    <Wrapper
+      class={compact ? undefined : "section section-alt"}
+      id={compact ? undefined : "walkthrough"}
+    >
+      <div class={compact ? undefined : "container flow"}>
+        {!compact && (
+          <SectionHeading
+            eyebrow={demo.duration}
+            title="Product walkthrough"
+            description={demo.summary}
+          />
+        )}
+        <project-demo
+          data-source={source}
+          data-compact={compact ? "" : undefined}
+        >
+          <div class="player surface">
+            <video
+              controls
+              playsinline
+              preload="none"
+              width="960"
+              height="540"
+              tabindex="0"
+              aria-label={`${title} product ${label}`}
+              hidden
+            />
+            <div class="cover">
+              {poster && (
+                <Picture
+                  src={poster}
+                  alt=""
+                  widths={[480, 960]}
+                  sizes={
+                    compact
+                      ? "(min-width: 1328px) 560px, (min-width: 900px) 44vw, 90vw"
+                      : "(min-width: 1220px) 920px, 90vw"
+                  }
+                  formats={["avif"]}
+                  fallbackFormat="webp"
+                  loading={compact ? "eager" : "lazy"}
+                  quality={76}
+                />
+              )}
+              <button class="play" type="button" hidden>
+                <Play size={20} aria-hidden="true" /> Play {label}
+              </button>
+            </div>
+          </div>
+          <p role="status" class="player-status" hidden />
+          {!compact && (
+            <ul class="chapters" aria-label="Walkthrough chapters">
+              {demo.chapters.map(({ label, seconds }) => (
+                <li>
+                  <button type="button" data-seconds={seconds} hidden>
+                    <span>{time(seconds)}</span> {label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p class="fallback">
+            <a href={source}>Open the video directly</a>
+          </p>
+        </project-demo>
+        {!compact && (
+          <details class="walkthrough-notes">
+            <summary>Walkthrough summary</summary>
+            <ul>
+              {demo.chapters.map(({ label, seconds, description }) => (
+                <li>
+                  <strong>
+                    {time(seconds)} {label}.
+                  </strong>{" "}
+                  {description}
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </div>
+    </Wrapper>
+  )
+}
+<script>
+  class ProjectDemo extends HTMLElement {
+    connectedCallback() {
+      const video = this.querySelector("video");
+      const cover = this.querySelector<HTMLElement>(".cover");
+      const play = this.querySelector<HTMLButtonElement>(".play");
+      const status = this.querySelector<HTMLElement>(".player-status");
+      const compactFallback = this.hasAttribute("data-compact")
+        ? this.querySelector<HTMLElement>(".fallback")
+        : null;
+      const chapters =
+        this.querySelectorAll<HTMLButtonElement>("[data-seconds]");
+      const source = this.dataset.source;
+
+      if (!video || !cover || !play || !status || !source) return;
+
+      let pendingSeek: number | undefined;
+      const seekWhenReady = () => {
+        if (
+          pendingSeek === undefined ||
+          video.readyState < HTMLMediaElement.HAVE_METADATA
+        )
+          return;
+        video.currentTime = Math.min(pendingSeek, video.duration);
+        pendingSeek = undefined;
+      };
+      const announce = (message: string) => {
+        status.hidden = false;
+        status.textContent = message;
+      };
+
+      video.addEventListener("loadedmetadata", seekWhenReady);
+      video.addEventListener("error", () => {
+        const restoreFocus = document.activeElement === video;
+        cover.hidden = false;
+        video.hidden = true;
+        video.removeAttribute("src");
+        if (compactFallback) compactFallback.hidden = false;
+        announce(
+          "The video could not load. Try again or open the video directly.",
+        );
+        if (restoreFocus) play.focus();
+      });
+
+      const start = (seconds?: number) => {
+        pendingSeek = seconds;
+        status.textContent = "";
+        status.hidden = true;
+        if (compactFallback) compactFallback.hidden = true;
+        if (!video.hasAttribute("src")) {
+          const poster = cover.querySelector("img");
+          if (poster) video.poster = poster.currentSrc || poster.src;
+          video.src = source;
+        }
+        cover.hidden = true;
+        video.hidden = false;
+        seekWhenReady();
+        void video.play().catch((error: unknown) => {
+          if (
+            error instanceof DOMException &&
+            error.name === "NotAllowedError"
+          ) {
+            announce(
+              "Use the video’s playback controls to start the walkthrough.",
+            );
+          }
+        });
+      };
+
+      play.hidden = false;
+      if (compactFallback) compactFallback.hidden = true;
+      play.addEventListener("click", () => {
+        start();
+        video.focus({ preventScroll: true });
+      });
+      chapters.forEach((button) => {
+        button.hidden = false;
+        button.addEventListener("click", () =>
+          start(Number(button.dataset.seconds)),
+        );
+      });
+    }
+  }
+
+  customElements.define("project-demo", ProjectDemo);
+</script>
+<style>
+  project-demo {
+    display: block;
+    max-width: 57.5rem;
+  }
+  .player {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: var(--color-canvas);
+  }
+  .cover,
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .cover {
+    display: grid;
+    place-items: center;
+  }
+  .cover :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .play {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    min-height: 44px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    color: var(--color-foreground);
+    background: var(--color-canvas);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-button);
+  }
+  .chapters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-block: var(--spacing-md) var(--spacing-sm);
+  }
+  .chapters button,
+  .walkthrough-notes summary {
+    min-height: 44px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-button);
+  }
+  .chapters span {
+    margin-inline-end: var(--spacing-xs);
+    color: var(--color-accent);
+  }
+  button:hover,
+  summary:hover {
+    border-color: var(--color-accent);
+  }
+  .fallback a {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+  .player-status {
+    margin-block-start: var(--spacing-sm);
+    color: var(--color-foreground);
+  }
+  .walkthrough-notes {
+    max-width: 57.5rem;
+  }
+  .walkthrough-notes li {
+    padding-block-start: var(--spacing-sm);
+  }
+</style>

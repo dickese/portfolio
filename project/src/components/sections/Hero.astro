@@ -12,10 +12,14 @@ import { profile } from "@/data/profile";
     <p class="eyebrow">{profile.role}</p>
     <h1>Building systems.<br />Creating impact.</h1>
     <p class="summary">I’m {profile.name}. {profile.summary}</p>
+    <p class="availability">
+      <span aria-hidden="true"></span>{profile.availability}
+    </p>
     <div class="actions">
       <Button href="#work"
         >Explore my work <ArrowUpRight size={18} aria-hidden="true" /></Button
       >
+      <Button href="#contact" variant="secondary">Get in touch</Button>
       {
         profile.resume && (
           <Button href={profile.resume} variant="secondary">
@@ -68,6 +72,20 @@ import { profile } from "@/data/profile";
     margin-block: var(--spacing-md) var(--spacing-lg);
     max-width: 51ch;
     font-size: var(--typography-size-lead);
+  }
+  .availability {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-block: calc(-1 * var(--spacing-sm)) var(--spacing-lg);
+    font-size: var(--typography-size-label);
+  }
+  .availability span {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #71c89a;
+    flex: 0 0 auto;
   }
   @media (min-width: 900px) {
     :global(.hero) {
