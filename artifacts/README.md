@@ -10,7 +10,11 @@ Approved direction: dark minimalist Soft UI, restrained ocean-blue accent, moder
 5. [Wireframes](WIREFRAMES.md)
 6. [Motion specification](MICRO_INTERACTIONS.md)
 7. [Project content](PROJECT_CONTENT.md)
-8. [Implementation plan](IMPLEMENTATION_PLAN.md)
+8. [Technology decision](TECH_STACK.md)
+9. [Technical architecture](TECHNICAL_ARCHITECTURE.md)
+10. [Performance specification](PERFORMANCE_SPEC.md)
+11. [Deployment specification](DEPLOYMENT_SPEC.md)
+12. [Implementation plan](IMPLEMENTATION_PLAN.md)
 
 ## Repository convention
 
@@ -20,4 +24,4 @@ portfolio/
   project/     # future application source code
 ```
 
-The application is not scaffolded yet. All files belong under artifacts/ for now. Concept is approved; exact dimensions, content hierarchy, typography, stack and motion timings are proposed implementation defaults. Confirm personal details, project assets and technology claims before publication. Do not commit secrets, private health logs or unapproved internal material. No invented metrics.
+The application is not scaffolded yet. All files belong under artifacts/ for now. Concept and Astro static-first stack are approved; exact dimensions, content hierarchy, typography and motion timings are implementation defaults. TECH_STACK.md supersedes the earlier Next.js proposal. PERFORMANCE_SPEC.md defines measurable targets, not achieved results. Use TECHNICAL_ARCHITECTURE.md and DEPLOYMENT_SPEC.md when scaffolding. No live 3D or UI-framework hydration in MVP. Confirm personal details, project assets and technology claims before publication. Do not commit secrets, private health logs or unapproved internal material. No invented metrics.
